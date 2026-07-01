@@ -1,0 +1,27 @@
+<Window x:Class="ForceQuit.Widget.LimitReachedBannerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ForceQuit"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="#66CC0000"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        WindowState="Maximized"
+        WindowStartupLocation="Manual">
+    <Grid>
+        <TextBlock Text="GAME LIMIT REACHED"
+                   Foreground="White"
+                   FontSize="64"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   TextAlignment="Center">
+            <TextBlock.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="12" ShadowDepth="2" Opacity="0.8"/>
+            </TextBlock.Effect>
+        </TextBlock>
+    </Grid>
+</Window>
