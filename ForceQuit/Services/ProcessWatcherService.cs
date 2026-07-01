@@ -28,13 +28,17 @@ public class ProcessWatcherService : IDisposable
 
     public void Start() => _timer.Start();
 
-    public void SetActiveSession(int pid) => _activeSessionPid = pid;
+    public void SetActiveSession(int pid)
+    {
+        _activeSessionPid = pid;
+        _knownPids.Add(pid);
+    }
 
     public void ClearActiveSession() => _activeSessionPid = null;
 
     private void Poll()
     {
-        var currentPids = new HashSet<int>();
+        var currentWatchedPids = new HashSet<int>();
 
         foreach (var exeName in _watchList.ExeNames)
         {
@@ -50,7 +54,7 @@ public class ProcessWatcherService : IDisposable
 
             foreach (var process in processes)
             {
-                currentPids.Add(process.Id);
+                currentWatchedPids.Add(process.Id);
                 if (_knownPids.Add(process.Id) && _activeSessionPid == null)
                 {
                     GameProcessDetected?.Invoke(exeName, process.Id);
@@ -60,15 +64,32 @@ public class ProcessWatcherService : IDisposable
             }
         }
 
-        var exitedPids = _knownPids.Where(pid => !currentPids.Contains(pid)).ToList();
-        foreach (var pid in exitedPids)
+        foreach (var pid in _knownPids.Where(pid => !currentWatchedPids.Contains(pid)).ToList())
         {
             _knownPids.Remove(pid);
-            if (_activeSessionPid == pid)
-            {
-                _activeSessionPid = null;
-                ActiveGameProcessExited?.Invoke();
-            }
+        }
+
+        // Checked independently of the watch list so a manually started
+        // session on a process that isn't on the watch list still ends
+        // when that process exits.
+        if (_activeSessionPid is int activePid && !IsProcessRunning(activePid))
+        {
+            _knownPids.Remove(activePid);
+            _activeSessionPid = null;
+            ActiveGameProcessExited?.Invoke();
+        }
+    }
+
+    private static bool IsProcessRunning(int pid)
+    {
+        try
+        {
+            using var process = Process.GetProcessById(pid);
+            return !process.HasExited;
+        }
+        catch (ArgumentException)
+        {
+            return false;
         }
     }
 

@@ -27,6 +27,30 @@ public class SessionOrchestrator
 
     public void Start() => _watcher.Start();
 
+    /// <summary>
+    /// Starts a session for a game that's already running, bypassing the
+    /// enable prompt (and the watch list) since the user explicitly asked
+    /// for it via the tray menu.
+    /// </summary>
+    public void StartManualSession()
+    {
+        if (_session != null)
+        {
+            System.Windows.MessageBox.Show(
+                "A ForceQuit session is already active.", "ForceQuit",
+                System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+            return;
+        }
+
+        var picker = new ProcessPickerDialog();
+        if (picker.ShowDialog() != true || picker.SelectedProcessId == null || picker.SelectedProcessName == null)
+        {
+            return;
+        }
+
+        BeginSession(picker.SelectedProcessName, picker.SelectedProcessId.Value);
+    }
+
     private void OnGameProcessDetected(string exeName, int pid)
     {
         var enableDialog = new EnableSessionDialog(exeName);
@@ -35,13 +59,18 @@ public class SessionOrchestrator
             return;
         }
 
+        BeginSession(exeName, pid);
+    }
+
+    private void BeginSession(string gameName, int pid)
+    {
         var countDialog = new GameCountDialog();
         if (countDialog.ShowDialog() != true)
         {
             return;
         }
 
-        _session = new SessionManager(pid, exeName, countDialog.GameCount);
+        _session = new SessionManager(pid, gameName, countDialog.GameCount);
         _session.ProgressChanged += OnProgressChanged;
         _session.LimitReached += OnLimitReached;
 

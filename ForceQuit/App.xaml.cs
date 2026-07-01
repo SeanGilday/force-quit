@@ -26,9 +26,9 @@ public partial class App : Application
 
         var watchList = GameWatchList.Load();
 
-        _trayIconManager = new TrayIconManager(watchList);
         _watcher = new ProcessWatcherService(watchList);
         _orchestrator = new SessionOrchestrator(_watcher);
+        _trayIconManager = new TrayIconManager(watchList, _orchestrator.StartManualSession);
         _orchestrator.Start();
     }
 

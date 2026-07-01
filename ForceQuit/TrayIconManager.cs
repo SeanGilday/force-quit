@@ -9,11 +9,12 @@ public class TrayIconManager : IDisposable
     private readonly NotifyIcon _notifyIcon;
     private readonly GameWatchList _watchList;
 
-    public TrayIconManager(GameWatchList watchList)
+    public TrayIconManager(GameWatchList watchList, Action onStartSessionManually)
     {
         _watchList = watchList;
 
         var contextMenu = new ContextMenuStrip();
+        contextMenu.Items.Add("Start Session Manually...", null, (_, _) => onStartSessionManually());
         contextMenu.Items.Add("Manage Watched Games", null, (_, _) => OpenWatchListEditor());
         contextMenu.Items.Add(new ToolStripSeparator());
         contextMenu.Items.Add("Exit", null, (_, _) => Application.Current.Shutdown());
