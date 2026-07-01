@@ -1,0 +1,28 @@
+<Window x:Class="ForceQuit.Dialogs.GameCountDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ForceQuit"
+        Width="360" Height="170"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Topmost="True"
+        ShowInTaskbar="False">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" TextWrapping="Wrap" FontSize="14" Text="How many games will you play this session?"/>
+        <TextBox x:Name="CountTextBox" Grid.Row="1" Margin="0,10,0,0" KeyDown="CountTextBox_KeyDown"/>
+        <TextBlock x:Name="ErrorTextBlock" Grid.Row="2" Margin="0,4,0,0" Foreground="Red" Visibility="Collapsed"
+                   Text="Please enter a whole number greater than 0."/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="OK" Width="80" Margin="0,0,8,0" IsDefault="True" Click="OkButton_Click"/>
+            <Button Content="Cancel" Width="80" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
