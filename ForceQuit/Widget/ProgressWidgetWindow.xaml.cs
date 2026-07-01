@@ -11,7 +11,10 @@ public partial class ProgressWidgetWindow : Window
 {
     private const double RingRadius = 20;
     private const double RingCenter = 22;
-    private const double MarginFromEdge = 20;
+    private const double IconSize = 52;
+    private const double ExpandedWidth = 160;
+    private const double ExpandedHeight = 172;
+    private const double MarginFromEdge = 0;
 
     private readonly DispatcherTimer _countdownTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private int _countdownSecondsLeft;
@@ -24,6 +27,9 @@ public partial class ProgressWidgetWindow : Window
     {
         InitializeComponent();
         _countdownTimer.Tick += CountdownTimer_Tick;
+        Width = IconSize;
+        Height = IconSize;
+        Loaded += (_, _) => Reposition();
     }
 
     public void UpdateProgress(int completed, int limit)
@@ -38,6 +44,9 @@ public partial class ProgressWidgetWindow : Window
         _countdownSecondsLeft = seconds;
         CountdownTextBlock.Text = $"Closing game in {_countdownSecondsLeft}s...";
         LimitReachedPanel.Visibility = Visibility.Visible;
+        Width = ExpandedWidth;
+        Height = ExpandedHeight;
+        Reposition();
         _countdownTimer.Start();
     }
 
@@ -65,11 +74,11 @@ public partial class ProgressWidgetWindow : Window
         AbortClicked?.Invoke();
     }
 
-    private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
+    private void Reposition()
     {
         var workArea = SystemParameters.WorkArea;
-        Left = workArea.Right - ActualWidth - MarginFromEdge;
-        Top = workArea.Bottom - ActualHeight - MarginFromEdge;
+        Left = workArea.Right - Width - MarginFromEdge;
+        Top = workArea.Bottom - Height - MarginFromEdge;
     }
 
     private static PathGeometry BuildArcGeometry(double fraction)
