@@ -15,6 +15,15 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        DispatcherUnhandledException += (_, args) =>
+        {
+            LogCrash(args.Exception);
+        };
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+        {
+            LogCrash(args.ExceptionObject as Exception);
+        };
+
         var watchList = GameWatchList.Load();
 
         _trayIconManager = new TrayIconManager(watchList);
@@ -28,5 +37,21 @@ public partial class App : Application
         _watcher?.Dispose();
         _trayIconManager?.Dispose();
         base.OnExit(e);
+    }
+
+    private static void LogCrash(Exception? ex)
+    {
+        try
+        {
+            var logDir = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ForceQuit");
+            System.IO.Directory.CreateDirectory(logDir);
+            System.IO.File.AppendAllText(
+                System.IO.Path.Combine(logDir, "crash.log"),
+                $"{DateTime.Now:O}{Environment.NewLine}{ex}{Environment.NewLine}{Environment.NewLine}");
+        }
+        catch (System.IO.IOException)
+        {
+        }
     }
 }
