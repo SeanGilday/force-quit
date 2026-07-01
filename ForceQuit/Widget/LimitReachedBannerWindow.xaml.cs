@@ -25,6 +25,10 @@ public partial class LimitReachedBannerWindow : Window
     public LimitReachedBannerWindow()
     {
         InitializeComponent();
+        Width = SystemParameters.VirtualScreenWidth;
+        Height = SystemParameters.VirtualScreenHeight;
+        Left = SystemParameters.VirtualScreenLeft;
+        Top = SystemParameters.VirtualScreenTop;
         SourceInitialized += (_, _) =>
         {
             var hwnd = new WindowInteropHelper(this).Handle;
