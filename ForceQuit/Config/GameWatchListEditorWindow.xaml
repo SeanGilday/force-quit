@@ -1,0 +1,26 @@
+<Window x:Class="ForceQuit.Config.GameWatchListEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ForceQuit - Manage Watched Games"
+        Width="380" Height="420"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResizeWithGrip">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Margin="0,0,0,8" TextWrapping="Wrap"
+                   Text="Add the executable name (e.g. eldenring.exe) for each game ForceQuit should watch for."/>
+
+        <ListBox Grid.Row="1" x:Name="ExeListBox" Margin="0,0,0,8"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <TextBox x:Name="ExeNameTextBox" Width="200" Margin="0,0,8,0" KeyDown="ExeNameTextBox_KeyDown"/>
+            <Button Content="Add" Width="60" Margin="0,0,8,0" Click="AddButton_Click"/>
+            <Button Content="Remove" Width="70" Click="RemoveButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
