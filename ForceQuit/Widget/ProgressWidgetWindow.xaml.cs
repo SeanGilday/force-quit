@@ -9,8 +9,8 @@ namespace ForceQuit.Widget;
 
 public partial class ProgressWidgetWindow : Window
 {
-    private const double RingRadius = 50;
-    private const double RingCenter = 55;
+    private const double RingRadius = 20;
+    private const double RingCenter = 22;
     private const double MarginFromEdge = 20;
 
     private readonly DispatcherTimer _countdownTimer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -69,7 +69,7 @@ public partial class ProgressWidgetWindow : Window
     {
         var workArea = SystemParameters.WorkArea;
         Left = workArea.Right - ActualWidth - MarginFromEdge;
-        Top = workArea.Top + MarginFromEdge;
+        Top = workArea.Bottom - ActualHeight - MarginFromEdge;
     }
 
     private static PathGeometry BuildArcGeometry(double fraction)

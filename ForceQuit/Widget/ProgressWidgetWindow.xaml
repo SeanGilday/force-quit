@@ -10,22 +10,22 @@
         ShowInTaskbar="False"
         ResizeMode="NoResize"
         SizeChanged="Window_SizeChanged">
-    <Border Background="#AA1E1E1E" CornerRadius="12" Padding="10">
+    <Border Background="#AA1E1E1E" CornerRadius="6" Padding="4">
         <StackPanel>
-            <Grid Width="110" Height="110" Cursor="Hand" MouseLeftButtonUp="RingGrid_MouseLeftButtonUp"
+            <Grid Width="44" Height="44" Cursor="Hand" MouseLeftButtonUp="RingGrid_MouseLeftButtonUp"
                   ToolTip="Click each time a game finishes">
-                <Ellipse Width="110" Height="110" Stroke="#33FFFFFF" StrokeThickness="10"/>
-                <Path x:Name="ProgressArcPath" Stroke="#FF3DDC84" StrokeThickness="10" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-                <TextBlock x:Name="FractionTextBlock" Text="0/0" Foreground="White" FontSize="22" FontWeight="Bold"
+                <Ellipse Width="44" Height="44" Stroke="#33FFFFFF" StrokeThickness="4"/>
+                <Path x:Name="ProgressArcPath" Stroke="#FF3DDC84" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                <TextBlock x:Name="FractionTextBlock" Text="0/0" Foreground="White" FontSize="10" FontWeight="Bold"
                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Grid>
 
-            <StackPanel x:Name="LimitReachedPanel" Visibility="Collapsed" Margin="0,10,0,0" Width="220">
-                <TextBlock Text="Game limit reached" Foreground="#FFFF6B6B" FontSize="15" FontWeight="Bold"
+            <StackPanel x:Name="LimitReachedPanel" Visibility="Collapsed" Margin="0,6,0,0" Width="150">
+                <TextBlock Text="Game limit reached" Foreground="#FFFF6B6B" FontSize="11" FontWeight="Bold"
                            HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
-                <TextBlock x:Name="CountdownTextBlock" Foreground="White" FontSize="13" Margin="0,4,0,8"
+                <TextBlock x:Name="CountdownTextBlock" Foreground="White" FontSize="10" Margin="0,3,0,6"
                            HorizontalAlignment="Center"/>
-                <Button x:Name="AbortButton" Content="Abort Force Quit" Padding="8,4" Click="AbortButton_Click"/>
+                <Button x:Name="AbortButton" Content="Abort Force Quit" FontSize="10" Padding="6,3" Click="AbortButton_Click"/>
             </StackPanel>
         </StackPanel>
     </Border>
